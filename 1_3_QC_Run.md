@@ -1,4 +1,5 @@
-**Protocol 1.3 QC Individual Sequencing Runs**
+Protocol 1.3 QC Individual Sequencing Runs
+==========================================
 
 Jeff Law – jlaw@childhooddiseases.org
 
@@ -6,7 +7,8 @@ Jeff Law – jlaw@childhooddiseases.org
 
 01/28/15
 
-***Goal:*** Assess the quality of a sequencing run by gathering or
+## Goal 
+Assess the quality of a sequencing run by gathering or
 generating important run metrics about that run (Parts 1 & 2
 respectively). All of the metrics listed in this protocol are useful to
 assess the quality of a run, not just the hard cutoffs we use. For that
@@ -14,13 +16,14 @@ reason, the goal is to generate a spreadsheet containing all of the
 necessary or useful information about a run to be compared and analyzed
 together.
 
-***Protocol Overview:*** Here we outline the metrics used to determine
+## Protocol Overview 
+Here we outline the metrics used to determine
 the quality of a sequencing run and the methods and process of how to
 compute them. The main metric cutoffs we use to indicate a failed run
-are 1) % expected median read length \< 85% for PGM runs or \< 70% for
+are 1) % expected median read length < 85% for PGM runs or < 70% for
 Proton runs (Part 2, step [4](#Part2_pool)), 2) the % of amplicons at +-
-10 bp with \< 50% 30x coverage (Part 2, step [2](#expRL)) and 3) any
-pool found with \< 50% median 30x coverage (Part 2, step
+10 bp with < 50% 30x coverage (Part 2, step [2](#expRL)) and 3) any
+pool found with < 50% median 30x coverage (Part 2, step
 [6](#ampCov10)). If the run passes all of those cutoffs, we can further
 assess a run’s quality by comparing it with other the sequencing runs of
 the same sample (If there are any; [Protocol
@@ -33,19 +36,20 @@ serve as a reference or a guide to help us understand where in the
 sequencing process things could’ve gone wrong (i.e., library prep, PCR,
 sequencing, etc.).
 
-***Script Overview:***
-[*QC\_getRunInfo.sh*](https://github.com/dyermd/legos/blob/master/scripts/QC/QC_getRunInfo.sh)
+## Script Overview
+[*QC_getRunInfo.sh*](https://github.com/dyermd/legos/blob/master/scripts/QC/QC_getRunInfo.sh)
 gathers the sequencing info from the pdf (Part 1, Step 2, option 2), and
 generates the run metrics (Part 2). All of the metrics collected or
 generated are stored in each run’s [JSON](#JSON) file (See
-[Automated\_Scripts.docx](Automated_Scripts.docx) for a description of
+[Automated_Scripts.docx](Automated_Scripts.docx) for a description of
 our use of JSON files to automate the pipeline). An excel spreadsheet
 containing the run metrics of every run that has been pushed through the
 
 QC pipeline up to this point can be generated using the python script
-[QC\_generateSheets.py](https://github.com/dyermd/legos/blob/master/scripts/QC/QC_generateSheets.py).
+[QC_generateSheets.py](https://github.com/dyermd/legos/blob/master/scripts/QC/QC_generateSheets.py).
 
-***Background:*** The Torrent Suite (TS) report gives various coverage
+## Background 
+The Torrent Suite (TS) report gives various coverage
 metrics such as amplicon coverage, total bp generated from the run, mean
 read length, and amplicon coverage per pool. These coverage metrics are
 necessary to assess whether or not the sequencing performed by the PGM
@@ -57,7 +61,7 @@ A sequencing run could be barcoded or not, but for the sake of this
 barcoded, a ‘run’ will refer to either the barcode of a run, or if the
 run has no barcodes, the entire run.
 
-***Part 1: Collect the sequencing information***
+### Collect the sequencing information
 
 <span id="part1_1" class="anchor"></span>***Step 1:*** Collect the
 following pre-sequencing information:
@@ -70,9 +74,9 @@ following pre-sequencing information:
 
 3.  Library Concentration
 
-4.  Sample \#
+4.  Sample #
 
-5.  Run \#
+5.  Run #
 
 6.  Run ID - Assigned at the time of starting the sequencing run. Used
     to match the sequencing run to the sample.
@@ -114,11 +118,11 @@ median read length of a run, see Part 2 Step 2a.
 
 *Option 1:* Parse the run metrics from the report pdf.
 
-*QC\_parse\_TS\_PDF.py is called by QC\_getRunInfo.py on line 310.*
+*QC_parse_TS_PDF.py is called by QC_getRunInfo.py on line 310.*
 
 *python*
-[*QC\_parse\_TS\_PDF.py*](https://github.com/dyermd/legos/blob/master/scripts/QC/QC_parse_TS_PDF.py)
-*--pdf reportPDF.pdf --json\_out run\_stats.json*
+[*QC_parse_TS_PDF.py*](https://github.com/dyermd/legos/blob/master/scripts/QC/QC_parse_TS_PDF.py)
+*--pdf reportPDF.pdf --json_out run_stats.json*
 
 1.  Run Date – Use the Run Name (usually on pg. 3) and parse the date
     out of that.
@@ -147,7 +151,7 @@ median read length of a run, see Part 2 Step 2a.
 
 *Option 2:* See [Appendix I](#Appx1).
 
-***Part 2: Generate the run metrics***
+### Generate the run metrics
 
 **Generate or calculate the following metrics for each run: **
 
@@ -160,19 +164,19 @@ calculated**.** The *why* of each metric is listed after the how.
 
 3.  [Median Read Coverage Overall](#medCovOver)
 
-4.  [Pools \< 50% coverage at bp n+10](#Part2_pool)
+4.  [Pools < 50% coverage at bp n+10](#Part2_pool)
 
-5.  [% amplicons \>= 30x covered at bp n+10](#ampCov)
+5.  [% amplicons >= 30x covered at bp n+10](#ampCov)
 
-6.  [% amplicons \>= 30x covered at bp n-10](#ampCov10)
+6.  [% amplicons >= 30x covered at bp n-10](#ampCov10)
 
 7.  [Ts/Tv ratio](#tstv)
 
-8.  [\# HET (single allele variants)](#het)
+8.  [# HET (single allele variants)](#het)
 
-9.  [\# HOM (single allele variants)](#hom)
+9.  [# HOM (single allele variants)](#hom)
 
-10. [\# HET / HOM (single allele variants)](#het_hom_ratio)
+10. [# HET / HOM (single allele variants)](#het_hom_ratio)
 
 <span id="expMB" class="anchor"></span>***Step 1:*** Calculate the %
 expected MB. Divide the total MB sequenced of the run (or barcode where
@@ -213,7 +217,7 @@ gets assigned instead of the actual barcode. The final input csv/txt
 file is expected to reflect the correct barcode-run assignment.
 
 The script will extract the total number of bases reported in the run
-report (\*html or \*.pdf format). Similarly the bases reported for each
+report (*html or *.pdf format). Similarly the bases reported for each
 barcode will be parsed through the script. Phantom barcodes found other
 than the actual barcode on a run will be subtracted from the total
 amount.
@@ -225,8 +229,8 @@ their own run even though the MB of a barcoded run are evenly split
 between a barcode.
 
 <span id="expRL" class="anchor"></span>***Step 2:*** Calculate the %
-expected read length. The run fails if the % expected read length is \<
-85% for PGM runs and \< 70% for Proton runs. Expected read lengths are
+expected read length. The run fails if the % expected read length is <
+85% for PGM runs and < 70% for Proton runs. Expected read lengths are
 105 for PGM runs and 196 for Proton runs (See Part 2 Step 2b below for
 the calculation).
 
@@ -240,10 +244,10 @@ report (See Part 1 Step 2).
 [*ionstats*](#ionstats).
 
 *python*
-[*alignment\_stats.py*](https://github.com/dyermd/legos/blob/master/scripts/QC/alignment_stats.py)
+[*alignment_stats.py*](https://github.com/dyermd/legos/blob/master/scripts/QC/alignment_stats.py)
 *-i rawlib.bam -j run.json*
 
-*ionstats* is called by alignment\_stats.py. It generates a histogram of
+*ionstats* is called by alignment_stats.py. It generates a histogram of
 all read lengths. I then use that to calculate the median read length,
 and it is added to the json file.
 
@@ -256,24 +260,24 @@ and it is added to the json file.
 
 2.  Each project has a design BED file, the first three columns in the
     BED file reports the chr name, start position for the interval
-    (0-based index) and end position of the interval. Total \# of
+    (0-based index) and end position of the interval. Total # of
     amplicons can be determined by counting the lines in the project BED
     file (excluding the header). First merge and sort the intervals
     found in the BED file to prevent counting the same position twice
     (due to overlapping amplicons that may be found)
 
-*bedtools merge –i project\_design.bed \> project\_merged.bed *
+*bedtools merge –i project_design.bed > project_merged.bed *
 
-*bedtools sort –i project\_merged.bed \> project\_sorted.bed *
+*bedtools sort –i project_merged.bed > project_sorted.bed *
 
 Sum the difference among each start position (column 2) from each end
 position (column 3) to find the number of bases listed in the project
 bed file.
 
-*Total possible bases = awk -F'\\t' 'BEGIN{SUM=0}{ SUM+=\$3-\$2
-}END{print SUM}' project\_design.bed*
+*Total possible bases = awk -F't' 'BEGIN{SUM=0}{ SUM+=$3-$2
+}END{print SUM}' project_design.bed*
 
-*Expected read length = Total possible bases / total \# of amplicons*
+*Expected read length = Total possible bases / total # of amplicons*
 
 *Why:* The % expected read length compared to the +-10 bp coverage of
 amplicons will help us understand if the reads are being truncated
@@ -286,12 +290,12 @@ calculation of median read coverage from the command line is
 “*amplicon.cov.xls*” for AmpliSeq data and “*target.cov.xls*” for
 TargetSeq data (See [protocol 1.2](#Cov) “TVC and Coverage Analysis” to
 generate these files). The following command uses [awk](#awk) to first
-add the 11^th^ (\# of forward reads) and 12^th^ (\# of reverse reads)
-columns of the coverage file and then finds the median of the total \#
+add the 11^th^ (# of forward reads) and 12^th^ (# of reverse reads)
+columns of the coverage file and then finds the median of the total #
 of reads covering amplicons.
 
-*awk '{ print (\$11 + \$12) }' coverage\_out.xls | awk '{ count[NR] =
-\$1; } END { if (NR % 2) { print count[(NR + 1) / 2]; } else { print
+*awk '{ print ($11 + $12) }' coverage_out.xls | awk '{ count[NR] =
+$1; } END { if (NR % 2) { print count[(NR + 1) / 2]; } else { print
 (count[(NR / 2)] + count[(NR / 2) + 1]) /2.0; }}'*
 
 *Why:* The median read coverage over all amplicons will show the halfway
@@ -301,12 +305,12 @@ amplicons are being covered well about the 30x cutoff.
 
 <span id="Part2_pool" class="anchor"></span>***Step 4:*** Calculate the
 % amplicon coverage for each pool of a sequencing run. The run fails if
-the median amplicon coverage in any pool is \< 50%.
+the median amplicon coverage in any pool is < 50%.
 
 *python*
-[*pool\_dropout.py*](https://github.com/dyermd/legos/blob/master/scripts/QC/pool_dropout.py)
-*--coverage reverse\_beg\_depths --coverage forward\_beg\_depths --json
-run.json --output Sample\_Folder*
+[*pool_dropout.py*](https://github.com/dyermd/legos/blob/master/scripts/QC/pool_dropout.py)
+*--coverage reverse_beg_depths --coverage forward_beg_depths --json
+run.json --output Sample_Folder*
 
 *--bed project.bed --position 10*
 
@@ -314,12 +318,12 @@ You can feed it whatever set of your +/- 10 coverage files that you want
 and this script will take care of aggregating the coverage at the
 amplicon level. It will aggregate the data for each amplicon and then
 find the median coverage in each pool and across all pools. It then
-places each pool into a bucket, \< 10% of median across all, between 10%
-and 50%, between 50% and 75%, or \>75%.
+places each pool into a bucket, < 10% of median across all, between 10%
+and 50%, between 50% and 75%, or >75%.
 
 *Why:* This pool coverage statistic allows us to identify poor or failed
 amplicon pools. Each pool has a set of amplicons. If any pool has a
-median amplicon coverage \< than 50% of the median amplicon coverage
+median amplicon coverage < than 50% of the median amplicon coverage
 overall, then the amplicons in that pool are under-represented.
 
 <span id="ampCov" class="anchor"></span>***Step 5:*** Calculate the % of
@@ -327,37 +331,37 @@ amplicons covered by forward reads at the 10^th^ position of each
 amplicon and reverse reads at the 10^th^ position from the end each
 amplicon to determine the coverage at the beginning of reads of both
 sides of the amplicons. The run fails if the % 30x coverage at the
-beginning of each amplicon or the +10^th^ position is \< 50%.
+beginning of each amplicon or the +10^th^ position is < 50%.
 
 *bash*
-[*QC\_getRunInfo.sh*](https://github.com/dyermd/legos/blob/master/scripts/QC/QC_getRunInfo.sh)
-*–r run\_dir –-amp\_cov\_cutoff 30 --depth\_cutoff 30 --wt\_hot\_cutoff
+[*QC_getRunInfo.sh*](https://github.com/dyermd/legos/blob/master/scripts/QC/QC_getRunInfo.sh)
+*–r run_dir –-amp_cov_cutoff 30 --depth_cutoff 30 --wt_hot_cutoff
 0.2, 0.8 (Tumor: 0.1, 0.7)*
 
-*--beg\_bed /path/to/startLoci.bed --end\_bed /path/to/endLoci.bed*
+*--beg_bed /path/to/startLoci.bed --end_bed /path/to/endLoci.bed*
 
-QC\_getRunInfo.sh takes the [PTRIM.bam](#Primmer_Trimmed) generated from
+QC_getRunInfo.sh takes the [PTRIM.bam](#Primmer_Trimmed) generated from
 running TVC (before this protocol) and finds the base depths at bp +10
 of the forward reads and at bp -10 of the reverse reads using samtools.
-Then find the number of bases that have a depth \>= 30x in either depths
+Then find the number of bases that have a depth >= 30x in either depths
 file, add the totals, and divide by 2.
 
-*samtools depth -b startLoci.bed -G 0x10 PTRIM.bam \>
-forward\_beginning\_depths*
+*samtools depth -b startLoci.bed -G 0x10 PTRIM.bam >
+forward_beginning_depths*
 
-*samtools depth -b endLoci.bed -g 0x10 PTRIM.bam \> reverse\_ beginning
-\_depths*
+*samtools depth -b endLoci.bed -g 0x10 PTRIM.bam > reverse_ beginning
+_depths*
 
-*forward\_begbpCov = awk -v '{ if(\$3 \>= AMP\_COV\_CUTOFF) printf "."}'
-forward\_beginning\_depths | wc -c*
+*forward_begbpCov = awk -v '{ if($3 >= AMP_COV_CUTOFF) printf "."}'
+forward_beginning_depths | wc -c*
 
-*reverse\_begbpCov = awk -v '{ if(\$3 \>= AMP\_COV\_CUTOFF) printf "."}’
-reverse\_ beginning \_depths | wc -c*
+*reverse_begbpCov = awk -v '{ if($3 >= AMP_COV_CUTOFF) printf "."}’
+reverse_ beginning _depths | wc -c*
 
-*begin\_amp\_cov= (forward\_begbpCov + reverse\_begbpCov) / 2*
+*begin_amp_cov= (forward_begbpCov + reverse_begbpCov) / 2*
 
-*% amplicons covered at +10 bp = begin\_amp\_cov /
-total\_number\_amplicons*
+*% amplicons covered at +10 bp = begin_amp_cov /
+total_number_amplicons*
 
 ***Step 5a:*** Generate a bed file with only the 10^th^ position of each
 amplicon. The project design BED file reports the start and end position
@@ -367,37 +371,37 @@ only 1bp length intervals will be written into the output BED file:
 (column 2 from input BED file + 10 -1) followed by (column 2 from input
 BED file + 10).
 
-*\*\*Perl version of the script is available, Ozlem is going to convert
-this into Python\*\**
+***Perl version of the script is available, Ozlem is going to convert
+this into Python***
 
 <span id="ampCov10" class="anchor"></span>***Step 6:*** Calculate the %
 of amplicons covered by forward and reverse reads at n-10^th^ position
 of each amplicon to determine the coverage at the end of the amplicons.
 The run fails if the % 30x coverage at the n-10^th^ position of the
-amplicon is \< 50%.
+amplicon is < 50%.
 
-QC\_getRunInfo.sh takes the PTRIM.bam generated from running TVC (before
+QC_getRunInfo.sh takes the PTRIM.bam generated from running TVC (before
 this protocol) and finds the base depths at bp +10 of the forward reads
 and at bp -10 of the reverse reads using samtools. Then find the number
-of bases that have a depth \>= 30x in either depths file, add the
+of bases that have a depth >= 30x in either depths file, add the
 totals, and divide by 2.
 
-*samtools depth -b startLoci.bed -g 0x10 PTRIM.bam \> reverse\_end
-\_depths *
+*samtools depth -b startLoci.bed -g 0x10 PTRIM.bam > reverse_end
+_depths *
 
-*samtools depth -b endLoci.bed -G 0x10 PTRIM.bam \>
-forward\_end\_depths*
+*samtools depth -b endLoci.bed -G 0x10 PTRIM.bam >
+forward_end_depths*
 
-*reverse\_endbpCov = awk -v '{ if(\$3 \>= AMP\_COV\_CUTOFF) printf "."}'
-reverse\_end\_depths | wc -c*
+*reverse_endbpCov = awk -v '{ if($3 >= AMP_COV_CUTOFF) printf "."}'
+reverse_end_depths | wc -c*
 
-*forward\_endbpCov = awk -v '{ if(\$3 \>= AMP\_COV\_CUTOFF) printf "."}’
-forward\_end\_depths | wc -c*
+*forward_endbpCov = awk -v '{ if($3 >= AMP_COV_CUTOFF) printf "."}’
+forward_end_depths | wc -c*
 
-*end\_amp\_cov= (reverse\_endgbpCov + forward\_endbpCov) / 2*
+*end_amp_cov= (reverse_endgbpCov + forward_endbpCov) / 2*
 
-*% amplicons covered at n-10 bp = end\_amp\_cov /
-total\_number\_amplicons*
+*% amplicons covered at n-10 bp = end_amp_cov /
+total_number_amplicons*
 
 ***Step 6a:*** Generate a bed file with only the n-10^th^ position of
 each amplicon.
@@ -409,8 +413,8 @@ only 1bp length intervals will be written into the output BED file:
 (column 3 from input BED file -10) followed by (column 3 from input BED
 file -10+1)
 
-*\*\*Perl version of the script is available, Ozlem is going to convert
-this into Python\*\**
+***Perl version of the script is available, Ozlem is going to convert
+this into Python***
 
 *Why:* Zooming in on the coverage at the beginning and end of the
 amplicon really gives us a feel for if the amplicons of a run really are
@@ -423,7 +427,7 @@ changes) to transversion (pyrimidine –purine or purine-pyrimidine
 nucleotide changes). *vcftools* will be used to extract the TsTv ratio
 from the VCF file.
 
-*cat VCF\_file | vcf-tstv | grep -Po "\\d+\\.\\d+”*
+*cat VCF_file | vcf-tstv | grep -Po "d+.d+”*
 
 *Why:* Papers have shown that the ts/tv ratio for exome data should be
 around 2.8 - 3.0 or higher. A lower ts/tv ratio than that could suggest
@@ -431,15 +435,15 @@ a problem with sequencing. The ideal ts/tv ratios for smaller PGM panels
 are not as well known and are not as helpful, but an ideal ratio could
 be found over time of sequencing.
 
-<span id="het" class="anchor"></span>***Step 8:*** Calculate the \# of
+<span id="het" class="anchor"></span>***Step 8:*** Calculate the # of
 heterozygous variants found excluding the multi-allelic calls.
 
 *python*
-[*QC\_getVarInfo.py*](https://github.com/dyermd/legos/blob/master/scripts/QC/QC_getVarInfo.py)
-*--filtered\_vcf \$OUTPUT\_DIR/filtered.vcf --json \$JSON --metrics
-"\$metrics" --gt\_cutoffs .2 .8*
+[*QC_getVarInfo.py*](https://github.com/dyermd/legos/blob/master/scripts/QC/QC_getVarInfo.py)
+*--filtered_vcf $OUTPUT_DIR/filtered.vcf --json $JSON --metrics
+"$metrics" --gt_cutoffs .2 .8*
 
-*QC\_getVarInfo.py* script will calculate a genotype (either WT, HET or
+*QC_getVarInfo.py* script will calculate a genotype (either WT, HET or
 HOM) using the specified cutoffs for each variant in a VCF file. For
 instance, the WT to HET threshold is 0.2 for germline data while HET to
 HOM threshold is 0.8. The script will assign a genotype to each variant
@@ -448,15 +452,15 @@ allele observations). The genotype assignment will be performed only for
 single-allele calls (i.e. multi-allelic calls will not be considered).
 The number of HET assignments will be stored in the run’s JSON file.
 
-<span id="hom" class="anchor"></span>***Step 9:*** Calculate the \# of
+<span id="hom" class="anchor"></span>***Step 9:*** Calculate the # of
 homozygous variants found excluding the multi-allelic calls.
 
 Similar to step 7 above, the number of HOM assignments will be stored in
 the run’s JSON file.
 
-*Why:* Comparing the total \# of variants across samples is what led us
+*Why:* Comparing the total # of variants across samples is what led us
 originally to choose the sample coverage requirement of 90%. When we
-graphed the total \# of variants vs amplicon coverage, we discovered
+graphed the total # of variants vs amplicon coverage, we discovered
 that below 90% coverage, there is a strong correlation between the total
 number of variants found and % coverage. Above 90% coverage, the graph
 looked like a ‘buckshot’ meaning there was no correlation between total
@@ -464,7 +468,7 @@ number of variants found and % coverage above 90% coverage, which is
 what we want.
 
 We were also able to correlate higher polyclonality levels with a lower
-total \# of variants. We need to keep the polyclonality low!
+total # of variants. We need to keep the polyclonality low!
 
 <span id="het_hom_ratio" class="anchor"></span>***Step 10:*** Calculate
 the ratio of heterozygous to homozygous variants (step 8 output divided
@@ -474,7 +478,7 @@ The HET/HOM ratio together with HET/Total Variants, HOM/Total Variants
 ratios can be calculated using the output from steps 8 and 9.
 
 *Why:* Should be around 1.4 - 1.6 in exome samples. For PGM runs, an
-ideal het/hom ratio can be found overtime.\
+ideal het/hom ratio can be found overtime.
 <span id="Appx1" class="anchor"></span>***Appendix I:* Gather the
 following sequencing run information from the sequencing report.**
 
@@ -489,15 +493,15 @@ following sequencing run information from the sequencing report.**
 This example can be found at this link:
 <http://130.132.19.237/report/443/>
 
-1\. Get the Run Date from the name of the run summary. *06/06/2014*
+1. Get the Run Date from the name of the run summary. *06/06/2014*
 
 ![](media/image1.jpeg)
 
-2\. Get the % Polyclonal from the ISP Summary. *43.2%*
+2. Get the % Polyclonal from the ISP Summary. *43.2%*
 
 > ![](media/image2.jpeg)
 >
-> 3\. Get the Total MB for either a) the run, or b) a barcode of a run.
+> 3. Get the Total MB for either a) the run, or b) a barcode of a run.
 
 a.  ![](media/image3.jpeg)Non-Barcoded: *480 M*
 
@@ -505,7 +509,7 @@ b.  Barcoded: *131,413,108*
 
 ![](media/image4.jpeg)
 
-4\. Get the mean or median read length for either a) the run, or b) a
+4. Get the mean or median read length for either a) the run, or b) a
 barcode of a run.
 
 a.  Non-Barcoded: *Mean: 101bp, Median 103 bp*

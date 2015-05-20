@@ -1,26 +1,28 @@
-**Protocol 1.2 Run TVC and / or Coverage Analysis**
+Protocol 1.2 Run TVC and/or Coverage Analysis
+===============================================
 
 Jeff Law – jlaw@childhooddiseases.org
 
 10/30/2014
 
-***Goal:*** Run the Torrent Variant Caller (TVC) and Coverage Analysis
+## Goal
+Run the Torrent Variant Caller (TVC) and Coverage Analysis
 Torrent Suite (TS) plugins to find the variants and coverage analysis
 statistics of a sequencing run.
 
 This protocol focuses on running these TS plugins from the command line
 to more easily automate this step in the bioinformatics pipeline.
 Appendices I and II outline the steps to run coverage analysis and TVC
-from the TS browser. [Automated\_Scripts.docx](Automated_Scripts.docx)
+from the TS browser. [Automated_Scripts.docx](Automated_Scripts.docx)
 outlines the [JSON](#JSON) file used for automation.
 
-***Script Overview:*** The script
-[*runTVC\_COV.sh*](https://github.com/dyermd/legos/blob/master/scripts/runTVC_COV.sh)
+## Script Overview
+The script [*runTVC_COV.sh*](https://github.com/dyermd/legos/blob/master/scripts/runTVC_COV.sh)
 handles all of the necessary steps to run TVC and/or coverage analysis
 on a [BAM](#BAM) file of a sequencing run. The BAM file along with the
 other sequencing files should have been copied from a proton or PGM to
 another analysis server (See
-[1\_1\_Organize\_Sequencing\_Files.docx](1_1_Organize_Sequencing_Files.docx)).
+[1_1_Organize_Sequencing_Files.docx](1_1_Organize_Sequencing_Files.docx)).
 This script is used at various stages in the bioinformatics pipeline; 1)
 After a sequencing run, 2) After merging runs.
 
@@ -28,7 +30,7 @@ After a sequencing run, 2) After merging runs.
 Coverage Analysis. If the run.bam.bai file is not found, then use
 [*Picard Tools*](#Picard_Tools) to index the BAM file.
 
-*java -jar BuildBamIndex.jar INPUT=run.bam OUTPUT=run.bam.bai*
+		java -jar BuildBamIndex.jar INPUT=run.bam OUTPUT=run.bam.bai
 
 If Picard Tools fails, then we can use [*samtools*](#SAMTools) to sort
 and then index the BAM file. This takes significantly more amounts of
@@ -37,9 +39,8 @@ recopy the run’s BAM file from the PGM or Proton and try again. If the
 BAM file is still unable to be indexed, that was probably just a bad
 run.
 
-*samtools sort run.bam sorted*
-
-*samtools index sorted.bam*
+		samtools sort run.bam sorted
+		samtools index sorted.bam
 
 ***Step 2:*** Check if the BAM file needs to have flags on duplicate
 reads removed (for [AmpliSeq](#Ampliseq) runs) or duplicate reads marked
@@ -50,31 +51,21 @@ and then remove the duplicate flags using *Picard Tools ReverSam.jar*.
 
 ***To check then remove duplicate flags for AmpliSeq:***
 
-*if \`samtools view -f 0x0400 \$BAM\_FILE | wc -l\` != 0; Then:*
+		if `samtools view -f 0x0400 $BAM_FILE | wc -l` != 0; then 
+			java -jar RevertSam.jar 
+			INPUT=run.bam 
+			OUTPUT=no_flags.bam 
+			REMOVE_ALIGNMENT_INFORMATION=FALSE
+			REMOVE_DUPLICATE_INFORMATION=TRUE
+			RESTORE_ORIGINAL_QUALITIES=FALSE
+		
+> To check then mark duplicate flags for AmpliSeq:
 
-*java -jar RevertSam.jar *
-
-*INPUT=run.bam *
-
-*OUTPUT=no\_flags.bam *
-
-*REMOVE\_ALIGNMENT\_INFORMATION**=**FALSE*
-
-*REMOVE\_DUPLICATE\_INFORMATION**=**TRUE*
-
-*RESTORE\_ORIGINAL\_QUALITIES**=**FALSE*
-
-***To check then mark duplicate flags for AmpliSeq:***
-
-*if \`samtools view -f 0x0400 \$BAM\_FILE | wc -l\` == 0; Then:*
-
-*java -jar MarkDuplicates.jar*
-
-*INPUT=run.bam*
-
-*OUTPUT=flagged\_run.bam*
-
-*METRICS\_FILE=metrics.txt*
+		if `samtools view -f 0x0400 $BAM_FILE | wc -l` == 0; Then:
+			java -jar MarkDuplicates.jar
+			INPUT=run.bam
+			OUTPUT=flagged_run.bam
+			METRICS_FILE=metrics.txt
 
 ***Step 3:***  Run TVC on a BAM file to find the INDEL and SNP variants
 of a specific sequencing run or
@@ -84,23 +75,15 @@ I***](#AppxI)***.***
 
 ***To run TVC from the command line:***
 
-*/results/plugins/variantCaller/variant\_caller\_pipeline.py \\*
-
-*--primer-trim-bed Project\_Bed.bed \\ (Ampliseq only)*
-
-*--postprocessed-bam=PTRIM.bam \\ (Ampliseq only)*
-
-*--input-bam Sample.bam \\*
-
-*--reference-fasta hg19.fasta \\*
-
-*--output-dir tvc\_out \\*
-
-*--region-bed Project\_Bed.bed \\*
-
-*--parameters-file germline\_high\_stringency\_pgm.json \\*
-
-*--bin-dir /results/plugins/variantCaller*
+		/results/plugins/variantCaller/variant_caller_pipeline.py 
+			--primer-trim-bed Project_Bed.bed  (Ampliseq only)
+			--postprocessed-bam=PTRIM.bam  (Ampliseq only)
+			--input-bam Sample.bam 
+			--reference-fasta hg19.fasta 
+			--output-dir tvc_out 
+			--region-bed Project_Bed.bed 
+			--parameters-file germline_high_stringency_pgm.json 
+			--bin-dir /results/plugins/variantCaller
 
 Torrent Variant Caller is first applying primer trim on the input BAM
 file and generating a new bam file (name specified by --postprocess-bam
@@ -113,42 +96,37 @@ IV](#AppxIV) and [Appendix V](#AppxV).
 <span id="Cov" class="anchor"></span>***Step 4:*** Run Coverage Analysis
 on a BAM file to generate coverage statistics per amplicon. Other files
 are produced from running Coverage Analysis, however, we keep only
-the \*.amplicon.cov.xls.
+the *.amplicon.cov.xls.
 
 ***To run Coverage Analysis from the Torrent Suite browser, see***
 [***Appendix II***](#AppxII)***.***
 
 ***To run Coverage Analysis from the command line: ***
 
-*/results/plugins/coverageAnalysis/run\_coverage\_analysis.sh \\*
-
-*-a -g \\ (for AmpliSeq)*
-
-*-c -d \\ (for TargetSeq)*
-
-*-D Output Directory \\*
-
-*-A Merged\_Project\_Bed.bed \\*
-
-*-B Unmerged\_Project\_Bed.bed \\*
-
-*hg19.fasta \\*
-
-*Sample.bam*
+		/results/plugins/coverageAnalysis/run_coverage_analysis.sh 
+			-a -g  (for AmpliSeq)
+			-c -d  (for TargetSeq)
+			-D Output Directory 
+			-A Merged_Project_Bed.bed 
+			-B Unmerged_Project_Bed.bed 
+			hg19.fasta 
+			Sample.bam
 
 The [Merged](#Bed_File_Merged) and [Unmerged](#Bed_File_Unmerged) Bed
 files are generated by the Torrent Suite browser when you upload a bed
-file (References -\> Target Regions -\> Add Target Regions). After
+file (References -> Target Regions -> Add Target Regions). After
 uploading the bed file containing the regions of interest, [ssh](#ssh)
 into the server you uploaded the bed file to from the command line, and
 the merged and unmerged BED files should be found under:
-/results/uploads/BED/Directory\_your\_bed\_file\_is\_in/hg19/merged/detailed
+/results/uploads/BED/Directory_your_bed_file_is_in/hg19/merged/detailed
 and
-/results/uploads/BED/Directory\_your\_bed\_file\_is\_in/hg19/unmerged/detailed
+/results/uploads/BED/Directory_your_bed_file_is_in/hg19/unmerged/detailed
 
-***\
-***<span id="AppxI" class="anchor"></span>***Appendix I:* Run the TVC
-plug-in from Torrent Browser**
+***
+***<span id="AppxI" class="anchor"></span>***
+
+
+### Run TVC Using the TS Browser
 
 ***Step 1:*** Launch browser and type 130.132.19.237
 
@@ -157,7 +135,7 @@ the run that is selected.
 
 ![](media/image1.png)
 
-**\
+**
 **
 
 ***Step 3:*** Scroll to the end of the Run report to locate “Select
@@ -197,11 +175,12 @@ summary page (see Step 3) to check the results.
 
 <span id="AppxII" class="anchor"></span>
 
-***\
+***
 ***
 
-***Appendix II:* Run the Coverage Analysis plug-in from Torrent
-Browser**
+***
+
+### Run Coverage Analysis Using the TS Browser
 
 ***Step 1:*** Launch browser and type 130.132.19.237
 
@@ -210,7 +189,7 @@ the run.
 
 ![](media/image7.png)
 
-***\
+***
 ***
 
 ***Step 3:*** Scroll down on the page, and click “Select plugins to
@@ -218,14 +197,14 @@ run”.
 
 ![](media/image8.png)
 
-***\
+***
 ***
 
 ***Step 4:*** Select “coverageAnalysis” from the menu that is displayed.
 
 ![](media/image9.png)
 
-***\
+***
 ***
 
 ***Step 5:*** Select “Library Type” together with the design BED file
@@ -241,10 +220,10 @@ on how to accomplish BED file upload.
 ***Step 6:*** Hit “Submit” button, once the plug-in finishes you can go
 back to the run summary page (Step 2 screenshot) to check the results.
 
-<span id="AppxIII" class="anchor"></span>***\
+<span id="AppxIII" class="anchor"></span>***
 ***
 
-***Appendix III:* Upload BED file from Torrent Browser **
+### Upload BED file from Torrent Browser
 
 ***Step 1:*** Launch browser and type 130.132.19.237
 
@@ -252,14 +231,14 @@ back to the run summary page (Step 2 screenshot) to check the results.
 
 ![](media/image11.png)
 
-***\
+***
 ***
 
 ***Step 3:*** Select “Target Regions” once References page loads.
 
 ![](media/image12.png)
 
-***\
+***
 ***
 
 ***Step 4:*** Click “Add Target Regions” if the BED file for the study
@@ -271,7 +250,7 @@ is not available among the files listed on the screen.
 
 ![](media/image14.png)
 
-***\
+***
 ***
 
 ***Step 6:*** Click “Select File” and browse to the path where the BED
@@ -279,7 +258,7 @@ file is located on your computer.
 
 ![](media/image15.png)
 
-***\
+***
 ***
 
 ***Step 7:*** Hit “Upload Target Regions file” after confirming that the
@@ -287,7 +266,7 @@ BED file selected shows up in the “Target Regions File” section.
 
 ![](media/image16.png)
 
-***\
+***
 ***
 
 ***Step 8:*** While the upload process is going on, the status will show
@@ -295,7 +274,7 @@ BED file selected shows up in the “Target Regions File” section.
 
 ![](media/image17.png)
 
-***\
+***
 ***
 
 ***Step 9:*** After the upload process finishes, the status will show
@@ -303,67 +282,67 @@ BED file selected shows up in the “Target Regions File” section.
 
 ![](media/image18.png)
 
-<span id="AppxIV" class="anchor"></span>***\
+<span id="AppxIV" class="anchor"></span>***
 ***
 
-***Appendix IV*: Parameters file used in for TVC in tumor sample
-(\*.json file that is readable with any text editor) **
+### TVC Settings for Tumor Sample
+(*.json file that is readable with any text editor) **
 
 {
 
-"torrent\_variant\_caller": {
+"torrent_variant_caller": {
 
-"snp\_min\_allele\_freq": "0.1",
+"snp_min_allele_freq": "0.1",
 
-"snp\_strand\_bias": "0.9",
+"snp_strand_bias": "0.9",
 
-"hotspot\_min\_coverage": "20",
+"hotspot_min_coverage": "20",
 
-"hotspot\_min\_cov\_each\_strand": "2",
+"hotspot_min_cov_each_strand": "2",
 
-"hotspot\_min\_allele\_freq": "0.02",
+"hotspot_min_allele_freq": "0.02",
 
-"snp\_min\_variant\_score": "10",
+"snp_min_variant_score": "10",
 
-"hotspot\_strand\_bias": "0.95",
+"hotspot_strand_bias": "0.95",
 
-"hp\_max\_length": "8",
+"hp_max_length": "8",
 
-"filter\_insertion\_predictions": "0.2",
+"filter_insertion_predictions": "0.2",
 
-"indel\_min\_variant\_score": "10",
+"indel_min_variant_score": "10",
 
-"indel\_min\_coverage": "20",
+"indel_min_coverage": "20",
 
-"heavy\_tailed": "3",
+"heavy_tailed": "3",
 
-"outlier\_probability": "0.005",
+"outlier_probability": "0.005",
 
-"data\_quality\_stringency": "8.5",
+"data_quality_stringency": "8.5",
 
-"snp\_min\_cov\_each\_strand": "3",
+"snp_min_cov_each_strand": "3",
 
-"hotspot\_min\_variant\_score": "6",
+"hotspot_min_variant_score": "6",
 
-"indel\_strand\_bias": "0.85",
+"indel_strand_bias": "0.85",
 
-"downsample\_to\_coverage": "2000",
+"downsample_to_coverage": "2000",
 
-"filter\_unusual\_predictions": "0.25",
+"filter_unusual_predictions": "0.25",
 
-"indel\_min\_allele\_freq": "0.1",
+"indel_min_allele_freq": "0.1",
 
-"do\_snp\_realignment": "1",
+"do_snp_realignment": "1",
 
-"prediction\_precision": "1",
+"prediction_precision": "1",
 
-"indel\_min\_cov\_each\_strand": "3",
+"indel_min_cov_each_strand": "3",
 
-"filter\_deletion\_predictions": "0.2",
+"filter_deletion_predictions": "0.2",
 
-"suppress\_recalibration": "1",
+"suppress_recalibration": "1",
 
-"snp\_min\_coverage": "20"
+"snp_min_coverage": "20"
 
 },
 
@@ -373,111 +352,112 @@ BED file selected shows up in the “Target Regions File” section.
 
 },
 
-"long\_indel\_assembler": {
+"long_indel_assembler": {
 
-"short\_suffix\_match": "5",
+"short_suffix_match": "5",
 
-"output\_mnv": "0",
+"output_mnv": "0",
 
-"min\_var\_count": "5",
+"min_var_count": "5",
 
-"min\_var\_freq": "0.15",
+"min_var_freq": "0.15",
 
-"min\_indel\_size": "4",
+"min_indel_size": "4",
 
-"max\_hp\_length": "8",
+"max_hp_length": "8",
 
-"relative\_strand\_bias": "0.8",
+"relative_strand_bias": "0.8",
 
-"kmer\_len": "19"
+"kmer_len": "19"
 
 },
 
 "freebayes": {
 
-"gen\_min\_coverage": "20",
+"gen_min_coverage": "20",
 
-"allow\_mnps": "1",
+"allow_mnps": "1",
 
-"allow\_complex": "0",
+"allow_complex": "0",
 
-"read\_max\_mismatch\_fraction": "1",
+"read_max_mismatch_fraction": "1",
 
-"read\_mismatch\_limit": "10",
+"read_mismatch_limit": "10",
 
-"allow\_indels": "1",
+"allow_indels": "1",
 
-"min\_mapping\_qv": "4",
+"min_mapping_qv": "4",
 
-"gen\_min\_alt\_allele\_freq": "0.035",
+"gen_min_alt_allele_freq": "0.035",
 
-"allow\_snps": "1",
+"allow_snps": "1",
 
-"gen\_min\_indel\_alt\_allele\_freq": "0.1"
-
-}
+"gen_min_indel_alt_allele_freq": "0.1"
 
 }
 
-<span id="AppxV" class="anchor"></span>***Appendix V*: Parameters file
-used for TVC in normal sample (\*.json file that is readable with any
+}
+
+<span id="AppxV" class="anchor"></span>***
+
+### Native TVC Settings for a Normal Sample (*.json file that is readable with any
 text editor)**
 
 {
 
-"torrent\_variant\_caller": {
+"torrent_variant_caller": {
 
-"snp\_min\_allele\_freq": "0.2",
+"snp_min_allele_freq": "0.2",
 
-"snp\_strand\_bias": "0.95",
+"snp_strand_bias": "0.95",
 
-"hotspot\_min\_coverage": "20",
+"hotspot_min_coverage": "20",
 
-"hotspot\_min\_cov\_each\_strand": "3",
+"hotspot_min_cov_each_strand": "3",
 
-"hotspot\_min\_allele\_freq": "0.2",
+"hotspot_min_allele_freq": "0.2",
 
-"snp\_min\_variant\_score": "10",
+"snp_min_variant_score": "10",
 
-"hotspot\_strand\_bias": "0.95",
+"hotspot_strand_bias": "0.95",
 
-"hp\_max\_length": "8",
+"hp_max_length": "8",
 
-"filter\_insertion\_predictions": "0.2",
+"filter_insertion_predictions": "0.2",
 
-"indel\_min\_variant\_score": "10",
+"indel_min_variant_score": "10",
 
-"indel\_min\_coverage": "20",
+"indel_min_coverage": "20",
 
-"heavy\_tailed": "3",
+"heavy_tailed": "3",
 
-"outlier\_probability": "0.01",
+"outlier_probability": "0.01",
 
-"data\_quality\_stringency": "8.5",
+"data_quality_stringency": "8.5",
 
-"snp\_min\_cov\_each\_strand": "3",
+"snp_min_cov_each_strand": "3",
 
-"hotspot\_min\_variant\_score": "10",
+"hotspot_min_variant_score": "10",
 
-"indel\_strand\_bias": "0.85",
+"indel_strand_bias": "0.85",
 
-"downsample\_to\_coverage": "400",
+"downsample_to_coverage": "400",
 
-"filter\_unusual\_predictions": "0.25",
+"filter_unusual_predictions": "0.25",
 
-"indel\_min\_allele\_freq": "0.2",
+"indel_min_allele_freq": "0.2",
 
-"do\_snp\_realignment": "0",
+"do_snp_realignment": "0",
 
-"prediction\_precision": "1",
+"prediction_precision": "1",
 
-"indel\_min\_cov\_each\_strand": "3",
+"indel_min_cov_each_strand": "3",
 
-"filter\_deletion\_predictions": "0.2",
+"filter_deletion_predictions": "0.2",
 
-"suppress\_recalibration": "1",
+"suppress_recalibration": "1",
 
-"snp\_min\_coverage": "20"
+"snp_min_coverage": "20"
 
 },
 
@@ -487,47 +467,47 @@ text editor)**
 
 },
 
-"long\_indel\_assembler": {
+"long_indel_assembler": {
 
-"short\_suffix\_match": "5",
+"short_suffix_match": "5",
 
-"output\_mnv": "0",
+"output_mnv": "0",
 
-"min\_var\_count": "5",
+"min_var_count": "5",
 
-"min\_var\_freq": "0.15",
+"min_var_freq": "0.15",
 
-"min\_indel\_size": "4",
+"min_indel_size": "4",
 
-"max\_hp\_length": "8",
+"max_hp_length": "8",
 
-"relative\_strand\_bias": "0.8",
+"relative_strand_bias": "0.8",
 
-"kmer\_len": "19"
+"kmer_len": "19"
 
 },
 
 "freebayes": {
 
-"gen\_min\_coverage": "6",
+"gen_min_coverage": "6",
 
-"allow\_mnps": "1",
+"allow_mnps": "1",
 
-"allow\_complex": "0",
+"allow_complex": "0",
 
-"read\_max\_mismatch\_fraction": "1",
+"read_max_mismatch_fraction": "1",
 
-"read\_mismatch\_limit": "10",
+"read_mismatch_limit": "10",
 
-"allow\_indels": "1",
+"allow_indels": "1",
 
-"min\_mapping\_qv": "4",
+"min_mapping_qv": "4",
 
-"gen\_min\_alt\_allele\_freq": "0.15",
+"gen_min_alt_allele_freq": "0.15",
 
-"allow\_snps": "1",
+"allow_snps": "1",
 
-"gen\_min\_indel\_alt\_allele\_freq": "0.15"
+"gen_min_indel_alt_allele_freq": "0.15"
 
 }
 
