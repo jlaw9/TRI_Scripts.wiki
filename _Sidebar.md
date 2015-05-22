@@ -1,8 +1,3 @@
-##[QCRunTransfer Plugin](https://github.com/jlaw9/QCRunTransfer)
-* [Installing the Plugin](https://github.com/jlaw9/QCRunTransfer#installing-the-plugin)
-* [Running the Plugin](https://github.com/jlaw9/QCRunTransfer#running-the-plugin)
-##[TRI Dev](https://github.com/jlaw9/TRI_Dev/wiki)
-
 ##[QC Overview](Home)
 * [1.1 Organize Sequencing Files](1.1-Organize-Sequencing-Files)
 * [1.2 TVC/Coverage](1.2-TVC-Coverage)
@@ -13,3 +8,9 @@
 ## Data Analysis
 * [2.1.1 Analyze Germline Variants](2.1.1-Analyze-Germline-Variants)
 * [2.1.2 Analyze Somatic Variants](2.1.2-Analyze-Somatic-Variants)
+
+##[QCRunTransfer Plugin](https://github.com/jlaw9/QCRunTransfer)
+* [Installing the Plugin](https://github.com/jlaw9/QCRunTransfer#installing-the-plugin)
+* [Running the Plugin](https://github.com/jlaw9/QCRunTransfer#running-the-plugin)
+
+##[TRI Dev](https://github.com/jlaw9/TRI_Dev/wiki)
