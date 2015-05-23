@@ -9,9 +9,9 @@ Jeff Law – jlaw@childhooddiseases.org
 Find significant variants from a cohort with a similar
 phenotype.
 
-![](sample_workflow.png)
+![](https://github.com/jlaw9/TRI_Scripts/wiki/media/sample_workflow.png)
 
-![](project_workflow.png)
+![](https://github.com/jlaw9/TRI_Scripts/wiki/media/project_workflow.png)
 
 **Steps / Scripts / Status**
 
