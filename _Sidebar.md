@@ -1,4 +1,5 @@
 ##[QC Overview](Home)
+* [1.0 Bioinformatics Pipeline](1.0-Bioinformatics-Pipeline)
 * [1.1 Organize Sequencing Files](1.1-Organize-Sequencing-Files)
 * [1.2 TVC/Coverage](1.2-TVC-Coverage)
 * [1.3 QC Run](1.3-QC-Run)
