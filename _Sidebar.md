@@ -4,15 +4,15 @@
 
 ### QC Protocols 
 * [1.0 Bioinformatics Pipeline](https://github.com/jlaw9/TRI_Scripts/wiki/1.0-Bioinformatics-Pipeline)
-* [1.1 Organize Sequencing Files](1.1-Organize-Sequencing-Files)
-* [1.2 TVC/Coverage](1.2-TVC-Coverage)
-* [1.3 QC Run](1.3-QC-Run)
-* [1.4 Compare Runs](1.4-Compare-Runs)
-* [1.5 Merge Runs](1.5-Merge-Runs)
+* [1.1 Organize Sequencing Files](https://github.com/jlaw9/TRI_Scripts/wiki/1.1-Organize-Sequencing-Files)
+* [1.2 TVC/Coverage](https://github.com/jlaw9/TRI_Scripts/wiki/1.2-TVC-Coverage)
+* [1.3 QC Run](https://github.com/jlaw9/TRI_Scripts/wiki/1.3-QC-Run)
+* [1.4 Compare Runs](https://github.com/jlaw9/TRI_Scripts/wiki/1.4-Compare-Runs)
+* [1.5 Merge Runs](https://github.com/jlaw9/TRI_Scripts/wiki/1.5-Merge-Runs)
 
 ### Data Analysis
-* [2.1.1 Analyze Germline Variants](2.1.1-Analyze-Germline-Variants)
-* [2.1.2 Analyze Somatic Variants](2.1.2-Analyze-Somatic-Variants)
+* [2.1.1 Analyze Germline Variants](https://github.com/jlaw9/TRI_Scripts/wiki/2.1.1-Analyze-Germline-Variants)
+* [2.1.2 Analyze Somatic Variants](https://github.com/jlaw9/TRI_Scripts/wiki/2.1.2-Analyze-Somatic-Variants)
 
 ###[QCRunTransfer Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#qcruntransfer-ion-torrent-plugin)
 * [Installing the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#installing-the-plugin)
