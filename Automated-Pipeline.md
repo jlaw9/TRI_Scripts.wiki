@@ -58,12 +58,12 @@ Other options available for running `tri_driver.py` are the `--rerun`
 and `--requeue` options.
 
 The `--rerun` option can be used to run jobs found with a
-[status](#status) other than `pending` (for example, running python
-jeff_edit_tri_driver.py with the `--rerun` “failed” option specified
+[status](#status) other than `pending` (for example, running `python
+tri_driver.py --rerun failed` option specified
 will rerun all the analyses of json files with a staus of `failed` and
 the job filter specified.
 
-The `--requeu`e option can be used to submit or re-submit jobs to a new
+The `--requeue` option can be used to submit or re-submit jobs to a new
 specified [queue](#queue). The only jobs submitted or re-submitted are
 those found with either a `pending` status, or a status specified by
 the `--rerun` option.
@@ -91,14 +91,14 @@ the new server.
 **Step 2:** Gather the run metrics (see [QC Run](https://github.com/jlaw9/TRI_Scripts/wiki/1.3-QC-Run)) and place the
 results in each run’s json file 
 (see [N-1 Exome JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_N-1.json) and 
-[T-1 Exome JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_T-1.json)  
+[T-1 Exome JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_T-1.json) 
 for example run json files). The `pass/fail` status of each run will be set
 according to the cutoffs specified in the sample’s JSON file.
 
 **Step 3:** Generate the 3x3 comparison tables for all of the runs
 with a `pass_fail_status` of `pass` (see [Compare Runs](https://github.com/jlaw9/TRI_Scripts/wiki/1.4-Compare-Runs))
 and store the output in a QC level json file (see
-[tumor normal results QC JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_results_QC.json)  
+[tumor normal results QC JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_results_QC.json) 
 for an example QC json file).
 
 The `pass_fail_3x3_status` of each run will be set according to the
@@ -138,8 +138,8 @@ each run and qc json file of the sample will be gathered by
 The script will then attempt to copy the generated sample_QC.xlsx file
 back to each run’s original plugin dir where the QCRunTransfer plugin
 was originally run. If the ssh-keys have not been set, then this script
-will be unable to copy the QC spreadsheet and log file back to the
-plugin (See [Passwordless SSH Keys](https://github.com/jlaw9/TRI_Dev/wiki/Passwordless-SSH-Keys#passwordless-ssh-keys) for how to generate the ssh-keys).
+will be unable to copy the QC spreadsheet and log file back to the plugin 
+(See [Passwordless SSH Keys](https://github.com/jlaw9/TRI_Dev/wiki/Passwordless-SSH-Keys#passwordless-ssh-keys) for how to generate the ssh-keys).
 
 The user can also generate a master QC spreadsheet for all of the
 samples and runs in a project by running `QC_generateSheets.py`
