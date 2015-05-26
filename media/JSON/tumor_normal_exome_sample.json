@@ -1,0 +1,73 @@
+{
+    "analysis": {
+        "settings": {
+            "beg_bed": "/rawdata/support_files/BED/startLoci_Ampliseq.bed", 
+            "capture_type": "AmpliSeq", 
+            "chromosomes_to_analyze": [
+                "chr1"
+            ], 
+            "chromosomes_to_analyze_merged": [
+                "all", 
+                "718"
+            ], 
+            "cleanup": true, 
+            "cutoffs": {
+                "begin_end_amp_cov": 0.5, 
+                "error_rate": 3e-05, 
+                "exp_median_read_length": 196, 
+                "merged_amp_cov": 0.9, 
+                "perc_exp_median_read_length": 0.7, 
+                "run_amp_cov": 0.5
+            }, 
+            "end_bed": "/rawdata/support_files/BED/endLoci_Ampliseq.bed", 
+            "ffpe": true, 
+            "mark_dups": false, 
+            "min_amplicon_coverage": "30", 
+            "normal_hom_cutoff": ".8", 
+            "normal_min_base_coverage": "30", 
+            "normal_tvc_json": "/rawdata/support_files/parameter_sets/ampliseqexome_germline_highstringency_p1_4.0_20130920_parameters.json", 
+            "normal_wt_cutoff": ".2", 
+            "pool_dropout": true, 
+            "priority": "1", 
+            "project_bed": "/rawdata/support_files/BED/AmpliSeq-Exome.bed", 
+            "qc_merged_bed": "/rawdata/support_files/BED/AmpliSeq-Exome_merged.bed", 
+            "qc_unmerged_bed": "/rawdata/support_files/BED/AmpliSeq-Exome_unmerged.bed", 
+            "queue": "all.q", 
+            "subset_bed": "/rawdata/support_files/BED/PNET/AmpliSeqExome_PNET_subset.bed", 
+            "tumor_hom_cutoff": ".7", 
+            "tumor_min_base_coverage": "30", 
+            "tumor_tvc_json": "/rawdata/support_files/parameter_sets/ampliseqexome_somatic_highstringency_p1_4.0_20130920_parameters.json", 
+            "tumor_wt_cutoff": ".1", 
+            "type": "all_tumor_normal"
+        }, 
+        "type": "qc_sample"
+    }, 
+    "emails": [
+        "jlaw@childhooddiseases.org"
+    ], 
+    "final_normal_json": "/mnt/Despina/projects/PNET/B_025/Normal/Merged/merged.json", 
+    "final_tumor_json": "/mnt/Despina/projects/PNET/B_025/Tumor/Merged/merged.json", 
+    "json_file": "/mnt/Despina/projects/PNET/B_025/B_025.json", 
+    "json_type": "sample", 
+    "merged_normal_count": 1, 
+    "merged_normal_json": "/mnt/Despina/projects/PNET/B_025/Normal/Merged/merged.json", 
+    "merged_tumor_count": 1, 
+    "merged_tumor_json": "/mnt/Despina/projects/PNET/B_025/Tumor/Merged/merged.json", 
+    "output_folder": "/mnt/Despina/projects/PNET/B_025", 
+    "pass_fail_merged_status": "pass", 
+    "project": "PNET", 
+    "qc_folder": "/mnt/Despina/projects/PNET/B_025/QC", 
+    "results_qc_json": "/mnt/Despina/projects/PNET/B_025/QC/results_QC.json", 
+    "runs": [
+        "/mnt/Despina/projects/PNET/B_025/Normal/N-2/B_025_N-2.json", 
+        "/mnt/Despina/projects/PNET/B_025/Normal/N-1/B_025_N-1.json", 
+        "/mnt/Despina/projects/PNET/B_025/Tumor/T-2/25_T-2.json", 
+        "/mnt/Despina/projects/PNET/B_025/Tumor/T-1/25_T-1.json"
+    ], 
+    "sample_folder": "/mnt/Despina/projects/PNET/B_025", 
+    "sample_name": "B_025", 
+    "sample_status": "merged_pass", 
+    "sample_type": "tumor_normal", 
+    "sge_job_id": 11711, 
+    "status": "finished"
+}

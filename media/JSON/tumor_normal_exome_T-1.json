@@ -1,0 +1,47 @@
+{
+    "analysis": {
+        "files": [
+            "rawlib.bam"
+        ]
+    }, 
+    "json_file": "/mnt/Despina/projects/PNET/B_025/Tumor/T-1/B_025_T-1.json", 
+    "json_type": "run", 
+    "orig_path": "/results/analysis/output/Home/Auto_user_PLU-621-PNET_T025_Run1_E16_D_677_1288", 
+    "pass_fail_3x3_status": "pass", 
+    "pass_fail_status": "pass", 
+    "project": "PNET", 
+    "proton": "PLU", 
+    "run_data": {
+        "aligned_bases": 11821360164, 
+        "amp_cov": 0.9461216796017734, 
+        "aq20_bases": 8495037087, 
+        "barcoded": false, 
+        "begin_amp_cov": 0.867537929180716, 
+        "end_amp_cov": 0.6973593328411074, 
+        "het_hom": 1.486577369276467, 
+        "mean_read_length": 152, 
+        "median_coverage_overall": 191.0, 
+        "median_read_length": 171, 
+        "num_het": 26525, 
+        "num_hom": 17843, 
+        "perc_exp_median_read_length": 0.8775510204081632, 
+        "polyclonality": 34.4, 
+        "pools_between_10_and_50": 0, 
+        "pools_between_50_and_75": 0, 
+        "pools_less_than_10": 0, 
+        "pools_pass": 12, 
+        "pools_total": 12, 
+        "run_date": "11/20/2014", 
+        "total_bases": 1200.0, 
+        "total_vars": 44368, 
+        "ts_tv": 2.58
+    }, 
+    "run_folder": "/mnt/Despina/projects/PNET/B_025/Tumor/T-1", 
+    "run_name": "T-1", 
+    "run_num": "1", 
+    "run_type": "tumor", 
+    "sample": "B_025", 
+    "sample_folder": "/mnt/Despina/projects/PNET/B_025", 
+    "sample_json": "/mnt/Despina/projects/PNET/B_025/B_025.json", 
+    "ts_version": "4.2"
+}

@@ -1,0 +1,47 @@
+{
+    "analysis": {
+        "files": [
+            "rawlib.bam"
+        ]
+    }, 
+    "json_file": "/mnt/Despina/projects/PNET/B_025/Normal/N-1/B_025_N-1.json", 
+    "json_type": "run", 
+    "orig_path": "/results/analysis/output/Home/Auto_user_PLU-620-PNET_N025_Run1_E16_C_676_1286", 
+    "pass_fail_3x3_status": "pass", 
+    "pass_fail_status": "pass", 
+    "project": "PNET", 
+    "proton": "PLU", 
+    "run_data": {
+        "aligned_bases": 10791907536, 
+        "amp_cov": 0.9512390142325869, 
+        "aq20_bases": 7427705143, 
+        "barcoded": false, 
+        "begin_amp_cov": 0.8622368604607643, 
+        "end_amp_cov": 0.6885605114612644, 
+        "het_hom": 1.581483336115284, 
+        "mean_read_length": 146, 
+        "median_coverage_overall": 168.0, 
+        "median_read_length": 160, 
+        "num_het": 28424, 
+        "num_hom": 17973, 
+        "perc_exp_median_read_length": 0.8214285714285714, 
+        "polyclonality": 35.7, 
+        "pools_between_10_and_50": 0, 
+        "pools_between_50_and_75": 0, 
+        "pools_less_than_10": 0, 
+        "pools_pass": 12, 
+        "pools_total": 12, 
+        "run_date": "11/20/2014", 
+        "total_bases": 1100.0, 
+        "total_vars": 46397, 
+        "ts_tv": 2.55
+    }, 
+    "run_folder": "/mnt/Despina/projects/PNET/B_025/Normal/N-1", 
+    "run_name": "N-1", 
+    "run_num": "1", 
+    "run_type": "normal", 
+    "sample": "B_025", 
+    "sample_folder": "/mnt/Despina/projects/PNET/B_025", 
+    "sample_json": "/mnt/Despina/projects/PNET/B_025/B_025.json", 
+    "ts_version": "4.2"
+}
