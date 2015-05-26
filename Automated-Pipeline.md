@@ -89,13 +89,16 @@ server.)
 the new server.
 
 **Step 2:** Gather the run metrics (see [QC Run](https://github.com/jlaw9/TRI_Scripts/wiki/1.3-QC-Run)) and place the
-results in each run’s json file (see [Tumor/Normal Exome Sample JSON](#media/JSON/tumor_normal_exome_sample.json) for an
-example json file). The `pass/fail` status of each run will be set
+results in each run’s json file 
+(see [N-1 Exome JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_N-1.json) and 
+[T-1 Exome JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_T-1.json)  
+for example run json files). The `pass/fail` status of each run will be set
 according to the cutoffs specified in the sample’s JSON file.
 
 **Step 3:** Generate the 3x3 comparison tables for all of the runs
 with a `pass_fail_status` of `pass` (see [Compare Runs](https://github.com/jlaw9/TRI_Scripts/wiki/1.4-Compare-Runs))
-and store the output in a QC level json file (see [Appendix IV](#appx4)
+and store the output in a QC level json file (see
+[tumor normal results QC JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_results_QC.json)  
 for an example QC json file).
 
 The `pass_fail_3x3_status` of each run will be set according to the
@@ -170,12 +173,13 @@ one for each individual run and one for each sample.
 
 The run level json file is also used to store
 individual run QC metrics generated from [QC Run](https://github.com/jlaw9/TRI_Scripts/wiki/1.3-QC-Run)). 
-Those stored QC metrics will be gathered by `QC_generateSheets.py` to generate the master QC
-spreadsheet (see [Appendix II](#appx1) for an example run level json
-file).
+Those stored QC metrics will be gathered by `QC_generateSheets.py` to generate the master QC spreadsheet 
+(see [N-1 Exome JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_N-1.json) and 
+[T-1 Exome JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_T-1.json) 
+for an example run level json file).
 
 The sample level json file contains the settings needed to run
-`QC_sample.py` (see [Appendix III](#appx2) for an example sample level
+`QC_sample.py` (see [Tumor/Normal Exome Sample JSON](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Scripts/media/JSON/tumor_normal_exome_sample.json) for an example sample level
 json file).
 
 The QC metrics json file is used to store all of the different QC
