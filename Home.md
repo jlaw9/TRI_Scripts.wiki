@@ -6,6 +6,8 @@ Housed here are various scripts and documentations used by the TRI bioninformati
 
 Use the sidebar to the right to navigate through the different options.
 
+TODO an explanation of the different repositories
+
 Here are the links for the 
 * [TRI_Dev wiki](https://github.com/jlaw9/TRI_Dev/wiki) 
 * [QC plugin](https://github.com/jlaw9/QCRunTransfer) 
