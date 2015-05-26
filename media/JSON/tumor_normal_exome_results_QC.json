@@ -1,0 +1,158 @@
+{
+    "QC_comparisons": {
+        "718": {
+            "normal_tumor": {
+                "B_025_Normal_Merged_01282015vsB_025_Tumor_Merged_01302015": {
+                    "HET_HET": 1625, 
+                    "HET_HOM": 49, 
+                    "HET_WT": 31, 
+                    "HOM_HET": 0, 
+                    "HOM_HOM": 815, 
+                    "HOM_WT": 0, 
+                    "WT_HET": 37, 
+                    "WT_HOM": 2, 
+                    "WT_WT": 3315866.0, 
+                    "error_count": 31, 
+                    "error_rate": 9.3417811160414951e-06, 
+                    "perc_avail_bases": 0.95393552934629, 
+                    "run1_type": "normal", 
+                    "run2_type": "tumor", 
+                    "total_eligible_bases": 3318425.0
+                }
+            }
+        }, 
+        "all": {
+            "normal_tumor": {
+                "B_025_Normal_Merged_01282015vsB_025_Tumor_Merged_01302015": {
+                    "HET_HET": 1625, 
+                    "HET_HOM": 49, 
+                    "HET_WT": 31, 
+                    "HOM_HET": 0, 
+                    "HOM_HOM": 815, 
+                    "HOM_WT": 0, 
+                    "WT_HET": 37, 
+                    "WT_HOM": 2, 
+                    "WT_WT": 3315866.0, 
+                    "error_count": 31, 
+                    "error_rate": 9.3417811160414951e-06, 
+                    "perc_avail_bases": 0.95393552934629, 
+                    "run1_type": "normal", 
+                    "run2_type": "tumor", 
+                    "total_eligible_bases": 3318425.0
+                }
+            }
+        }, 
+        "chr1": {
+            "normal_normal": {
+                "N-1vsN-2": {
+                    "HET_HET": 2713, 
+                    "HET_HOM": 8, 
+                    "HET_WT": 8, 
+                    "HOM_HET": 9, 
+                    "HOM_HOM": 1938, 
+                    "HOM_WT": 0, 
+                    "WT_HET": 22, 
+                    "WT_HOM": 0, 
+                    "WT_WT": 5246893.0, 
+                    "error_count": 47, 
+                    "error_rate": 8.9496687765669491e-06, 
+                    "perc_avail_bases": 0.8956217535020139, 
+                    "run1_type": "normal", 
+                    "run2_type": "normal", 
+                    "total_eligible_bases": 5251591.0
+                }
+            }, 
+            "normal_tumor": {
+                "N-1vsT-1": {
+                    "HET_HET": 2670, 
+                    "HET_HOM": 20, 
+                    "HET_WT": 1, 
+                    "HOM_HET": 3, 
+                    "HOM_HOM": 1880, 
+                    "HOM_WT": 0, 
+                    "WT_HET": 67, 
+                    "WT_HOM": 0, 
+                    "WT_WT": 5236972.0, 
+                    "error_count": 4, 
+                    "error_rate": 7.6312387045743361e-07, 
+                    "perc_avail_bases": 0.89392007607579338, 
+                    "run1_type": "normal", 
+                    "run2_type": "tumor", 
+                    "total_eligible_bases": 5241613.0
+                }, 
+                "N-1vsT-2": {
+                    "HET_HET": 2642, 
+                    "HET_HOM": 24, 
+                    "HET_WT": 2, 
+                    "HOM_HET": 3, 
+                    "HOM_HOM": 1856, 
+                    "HOM_WT": 0, 
+                    "WT_HET": 69, 
+                    "WT_HOM": 1, 
+                    "WT_WT": 5192230.0, 
+                    "error_count": 5, 
+                    "error_rate": 9.6212554314392221e-07, 
+                    "perc_avail_bases": 0.88628214009556538, 
+                    "run1_type": "normal", 
+                    "run2_type": "tumor", 
+                    "total_eligible_bases": 5196827.0
+                }, 
+                "N-2vsT-1": {
+                    "HET_HET": 2704, 
+                    "HET_HOM": 21, 
+                    "HET_WT": 5, 
+                    "HOM_HET": 3, 
+                    "HOM_HOM": 1884, 
+                    "HOM_WT": 0, 
+                    "WT_HET": 70, 
+                    "WT_HOM": 0, 
+                    "WT_WT": 5249504.0, 
+                    "error_count": 8, 
+                    "error_rate": 1.5225940587237883e-06, 
+                    "perc_avail_bases": 0.89606516513843137, 
+                    "run1_type": "normal", 
+                    "run2_type": "tumor", 
+                    "total_eligible_bases": 5254191.0
+                }, 
+                "N-2vsT-2": {
+                    "HET_HET": 2687, 
+                    "HET_HOM": 26, 
+                    "HET_WT": 1, 
+                    "HOM_HET": 3, 
+                    "HOM_HOM": 1862, 
+                    "HOM_WT": 0, 
+                    "WT_HET": 56, 
+                    "WT_HOM": 0, 
+                    "WT_WT": 5221610.0, 
+                    "error_count": 4, 
+                    "error_rate": 7.6536786928282158e-07, 
+                    "perc_avail_bases": 0.89129917221869204, 
+                    "run1_type": "normal", 
+                    "run2_type": "tumor", 
+                    "total_eligible_bases": 5226245.0
+                }
+            }, 
+            "tumor_tumor": {
+                "T-1vsT-2": {
+                    "HET_HET": 2648, 
+                    "HET_HOM": 13, 
+                    "HET_WT": 22, 
+                    "HOM_HET": 8, 
+                    "HOM_HOM": 1788, 
+                    "HOM_WT": 0, 
+                    "WT_HET": 20, 
+                    "WT_HOM": 0, 
+                    "WT_WT": 5205875.0, 
+                    "error_count": 63, 
+                    "error_rate": 1.209126254660414e-05, 
+                    "perc_avail_bases": 0.88859248526423751, 
+                    "run1_type": "tumor", 
+                    "run2_type": "tumor", 
+                    "total_eligible_bases": 5210374.0
+                }
+            }
+        }
+    }, 
+    "json_type": "QC_comparisons", 
+    "sample": "25"
+}
