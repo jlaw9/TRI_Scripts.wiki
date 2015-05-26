@@ -14,7 +14,7 @@
 * [2.1.1 Analyze Germline Variants](2.1.1-Analyze-Germline-Variants)
 * [2.1.2 Analyze Somatic Variants](2.1.2-Analyze-Somatic-Variants)
 
-###[QCRunTransfer Plugin](https://github.com/jlaw9/QCRunTransfer#qcruntransfer-ion-torrent-plugin)
+###[QCRunTransfer Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#qcruntransfer-ion-torrent-plugin)
 * [Installing the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#installing-the-plugin)
 * [Running the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#running-the-plugin)
 * [Understanding the Output](https://github.com/jlaw9/QCRunTransfer/wiki/Home#understanding-the-output)
