@@ -89,7 +89,7 @@ server.)
 the new server.
 
 **Step 2:** Gather the run metrics (see [QC Run](https://github.com/jlaw9/TRI_Scripts/wiki/1.3-QC-Run)) and place the
-results in each run’s json file (see [Tumor/Normal Exome Sample JSON](Tumor/Normal Exome Sample JSON) for an
+results in each run’s json file (see [Tumor/Normal Exome Sample JSON](#media/JSON/tumor_normal_exome_sample.json) for an
 example json file). The `pass/fail` status of each run will be set
 according to the cutoffs specified in the sample’s JSON file.
 
