@@ -18,6 +18,7 @@ Jeff Law – jlaw@childhooddiseases.org - 02/09/2015
 | CSV | Comma Separated Values File. Can be separated by commas or tabs. |
 | FAO | Flow Evaluator Alternate allele observation count. See VCF file jargon for explanation. |
 | FRO | Flow Evaluator Reference allele observation count. See VCF file jargon for explanation. |
+| [GATK](https://www.broadinstitute.org/gatk/) | The Genome Analysis Toolkit or GATK is a software package developed at the Broad Institute to analyze high-throughput sequencing data. TVC utilizes some GATK functions and we use it primarily to test variant calling. |
 | GitHub | Github is like an online cloud for storing and sharing code. We use it to sync all of the changes we make to different parts of the pipeline onto all of the different servers or locations where we run the code. |
 | [Hotspot file](http://mendel.iontorrent.com/ion-docs/Torrent-Variant-Caller-Plugin.html#TorrentVariantCallerPlugin-Hotspotsfile) | A special VCF file with variants or positions of interest listed. Giving TVC this extra input file known as a 'hotspot' file will force TVC to give the variant status of a sample at each position listed in the input hotspot file even if the location or variant was previously not considered a variant because of strand bias or not enough coverage. This allows us to do our own filtering. |
 | ionstats | An Ion Torrent command line tool to generate statistics on a given bam file. We use it to calculate the median read length. |
