@@ -33,3 +33,4 @@
 	* [Loss of Connection](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide#troubleshooting-a-loss-of-connection-between-the-pgm-and-the-proton)
 	* [Plugins Wont Run](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide#plugins-wont-run)
 	* [Mount External Drive](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide#how-to-mount-an-external-usb-or-hard-drive)
+* [RNA Seq](https://github.com/jlaw9/TRI_Dev/wiki/RNA-Seq)
