@@ -29,6 +29,7 @@
 * [PGM/Proton Troubleshooting Guide](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide)
 	* [Correct the Barcode of a Run Analysis](https://github.com/jlaw9/TRI_Dev/wiki/Reanalyze-a-Run-with-the-Correct-Barcode)
 	* [Loss of Connection](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide#troubleshooting-a-loss-of-connection-between-the-pgm-and-the-proton)
+	* [Data does not auto-archive or auto-delete](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide#data-does-not-auto-archive-or-auto-delete)
 	* [Plugins Wont Run](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide#plugins-wont-run)
 	* [Mount External Drive](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide#how-to-mount-an-external-usb-or-hard-drive)
 * [RNA Seq](https://github.com/jlaw9/TRI_Dev/wiki/RNA-Seq)
