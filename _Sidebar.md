@@ -22,6 +22,7 @@
 
 ###[TRI Dev](https://github.com/jlaw9/TRI_Dev/wiki)
 * [Adding a Project](https://github.com/jlaw9/TRI_Dev/wiki/Adding-a-Project)
+* [Creating a New Plugin](https://github.com/jlaw9/TRI_Dev/wiki/Creating-a-New-Plugin)
 * [Data Management](https://github.com/jlaw9/TRI_Dev/wiki/TRI-Data-Management)
 	* [Data Management Scripts](https://github.com/jlaw9/TRI_Dev/tree/master/Data_Management#data-management-scripts)
 * [Ion Reporter](https://github.com/jlaw9/TRI_Dev/wiki/Ion-Reporter)
@@ -38,4 +39,3 @@
 	* [Automated Emails](https://github.com/jlaw9/TRI_Dev/wiki/Setting-up-the-Server#automated-emails)
 	* [Passwordless SSH Keys](https://github.com/jlaw9/TRI_Dev/wiki/Passwordless-SSH-Keys)
 * [Target and Covered Bases](https://github.com/jlaw9/TRI_Dev/wiki/Determining-Coverage-and-Target-Bases-Ratio-in-BED)
-* [Creating a New Plugin](https://github.com/jlaw9/TRI_Dev/wiki/Creating-a-New-Plugin)
