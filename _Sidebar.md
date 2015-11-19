@@ -38,3 +38,4 @@
 	* [Automated Emails](https://github.com/jlaw9/TRI_Dev/wiki/Setting-up-the-Server#automated-emails)
 	* [Passwordless SSH Keys](https://github.com/jlaw9/TRI_Dev/wiki/Passwordless-SSH-Keys)
 * [Target and Covered Bases](https://github.com/jlaw9/TRI_Dev/wiki/Determining-Coverage-and-Target-Bases-Ratio-in-BED)
+* [Creating a New Plugin](https://github.com/jlaw9/TRI_Dev/wiki/Creating-a-New-Plugin)
